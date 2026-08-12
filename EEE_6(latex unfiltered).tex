@@ -1,0 +1,273 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\begin{document}
+
+% ==================== PAGE 1: COVER PAGE ====================
+\begin{titlepage}
+    \centering
+    
+    \vspace*{0.5cm}
+    
+    % University Logo Placeholder
+    \includegraphics[width=0.55\textwidth, height=4.5cm, keepaspectratio]{university_logo.png}\\[1.5cm]
+    
+    {\Large \textbf{DEPARTMENT OF SOFTWARE ENGINEERING}}\\[0.3cm]
+    {\large \textbf{Shahjalal University of Science and Technology}}\\[2cm]
+    
+    {\Large \textbf{LABORATORY REPORT}}\\[0.8cm]
+    
+    \rule{\linewidth}{0.5mm} \\[0.4cm]
+    {\large \textbf{Course Code:} EEE 101}\\[0.2cm]
+    {\large \textbf{Course Title:} Basic Electrical \& Electronic Engineering Lab}\\[0.2cm]
+    {\large \textbf{Experiment No:} 06}\\[0.2cm]
+    {\large \textbf{Experiment Title:} Design and Performance Analysis of a Full-Wave Bridge Rectifier Circuit}
+    \rule{\linewidth}{0.5mm} \\[2cm]
+    
+    % Submitted By and Submitted To
+    \begin{minipage}{0.48\textwidth}
+        \begin{flushleft} \large
+            \textbf{Submitted By:}\\[0.2cm]
+            \textbf{Name:} Student Name\\
+            \textbf{Reg. No:} 2025619010\\
+            \textbf{Department:} Software Engineering\\
+            \textbf{Section / Group:} A
+        \end{flushleft}
+    \end{minipage}
+    ~
+    \begin{minipage}{0.48\textwidth}
+        \begin{flushright} \large
+            \textbf{Submitted To:}\\[0.2cm]
+            \textbf{Name:} Course Instructor\\
+            \textbf{Designation:} Lecturer / Professor\\
+            \textbf{Department:} Software Engineering / EEE\\
+            \textbf{University:} SUST
+        \end{flushright}
+    \end{minipage}
+    
+    \vfill
+    
+    {\large \textbf{Date of Submission:} \today}
+
+\end{titlepage}
+
+% ==================== PAGE 2: DECLARATION PAGE ====================
+\newpage
+\thispagestyle{empty}
+
+\vspace*{3cm}
+
+\begin{center}
+    {\Large \textbf{STUDENT DECLARATION}}
+\end{center}
+
+\vspace{1.5cm}
+
+\noindent I hereby declare that the work presented in this laboratory report titled \textbf{"Design and Performance Analysis of a Full-Wave Bridge Rectifier Circuit"} is an authentic record of my own work conducted under supervision. 
+
+\vspace{0.8cm}
+
+\noindent This report has been prepared for the fulfillment of the course requirement for \textbf{EEE 101: Basic Electrical \& Electronic Engineering Lab} in the Department of Software Engineering. It has not been copied from any other source or previously submitted anywhere else for academic credit or qualification.
+
+\vspace{4cm}
+
+\begin{noindent}
+    \begin{minipage}{0.5\textwidth}
+        \textbf{Date:} \underline{\hspace{4cm}}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \underline{\hspace{5cm}}\\[0.2cm]
+        \textbf{Student Signature}\\[0.1cm]
+        Reg. No: 2025619010
+    \end{minipage}
+\end{noindent}
+
+\newpage
+% ==================== END FRONT MATTER ====================
+
+\listoffigures
+\newpage
+
+\noindent \textbf{Experiment number:} 06 \\[0.2cm]
+\noindent \textbf{Name of the experiment:} Design and Performance Analysis of a Full-Wave Bridge Rectifier Circuit
+
+\section*{Objective}
+\begin{itemize}
+    \item \textbf{Circuit Construction:} To design, configure, and construct a functional full-wave bridge rectifier circuit on a breadboard using semiconductor diodes[cite: 6].
+    \item \textbf{Operational Analysis:} To evaluate the cycle-by-cycle conduction mechanics of the bridge topology during both positive and negative half-cycles of the input AC signal[cite: 6].
+    \item \textbf{Waveform Diagnostics:} To capture, monitor, and map the time-varying input and output voltage waveforms utilizing a Digital Storage Oscilloscope (DSO)[cite: 6].
+    \item \textbf{Parameter Quantification:} To measure and compute key operational performance metrics, including average DC output voltage ($V_{DC}$), RMS output voltage ($V_{rms}$), ripple factor ($r$), and conversion efficiency ($\eta$)[cite: 6].
+    \item \textbf{Validation \& Filtering:} To analyze the performance impact of a parallel capacitive filter and compare all empirical data against theoretical models[cite: 6].
+\end{itemize}
+
+\section*{Introduction}
+A rectifier is a fundamental electronic sub-system designed to convert bidirectional Alternating Current (AC) into unidirectional Pulsating Direct Current (DC)[cite: 6]. The full-wave bridge rectifier represents the most widely deployed topology for power conversion because it utilizes both halves of the input AC cycle without requiring a specialized center-tapped transformer[cite: 6].
+
+By arranging four semiconductor diodes in a bridge configuration, current flows through the load resistor in the same physical direction during both positive and negative AC input half-cycles[cite: 6]. The resulting pulsating DC output can be further smoothed using parallel capacitive filters to produce a stable DC voltage for electronic power supplies[cite: 6].
+
+\section*{Theory}
+\subsection*{Cycle-by-Cycle Conduction Analysis}
+Let the time-varying secondary voltage delivered by the step-down transformer be[cite: 6]:
+\begin{equation}
+v_s(t) = V_m \sin(\omega t)
+\end{equation}
+where $V_m = V_{rms} \times \sqrt{2}$ is the peak voltage and $\omega = 2\pi f$ is the angular frequency[cite: 6].
+
+\begin{itemize}
+    \item \textbf{Positive Half-Cycle ($0 < \omega t < \pi$):} Top terminal becomes positive relative to the bottom[cite: 6]. Diodes $D_1$ and $D_3$ become forward-biased, while $D_2$ and $D_4$ are reverse-biased[cite: 6]. Current flows through $D_1$, downward through load $R_L$, and back through $D_3$[cite: 6].
+    \item \textbf{Negative Half-Cycle ($\pi < \omega t < 2\pi$):} Input polarity reverses[cite: 6]. Diodes $D_2$ and $D_4$ become forward-biased, while $D_1$ and $D_3$ transition to reverse-bias[cite: 6]. Current flows through $D_2$, downward through load $R_L$ in the identical physical direction, and back through $D_4$[cite: 6].
+\end{itemize}
+
+The resulting output ripple frequency is $f_{out} = 2 f_{in}$[cite: 6].
+
+\subsection*{Mathematical Formulation of Rectifier Parameters}
+Accounting for the forward voltage barrier drop ($V_D \approx 0.7\text{ V}$) across two simultaneously conducting diodes, the peak output voltage $V_{mo}$ is[cite: 6]:
+\begin{equation}
+V_{mo} = V_m - 2V_D
+\end{equation}
+
+The average (DC) output voltage $V_{DC}$ and RMS output voltage $V_{rms}$ are given by[cite: 6]:
+\begin{equation}
+V_{DC} = \frac{1}{\pi} \int_{0}^{\pi} V_{mo} \sin(\omega t) \, d(\omega t) = \frac{2 V_{mo}}{\pi} = \frac{2(V_m - 2V_D)}{\pi}
+\end{equation}
+\begin{equation}
+V_{rms} = \sqrt{\frac{1}{\pi} \int_{0}^{\pi} [V_{mo} \sin(\omega t)]^2 \, d(\omega t)} = \frac{V_{mo}}{\sqrt{2}} = \frac{V_m - 2V_D}{\sqrt{2}}
+\end{equation}
+
+The ripple factor ($r$) quantifies the residual AC component relative to the DC value[cite: 6]:
+\begin{equation}
+r = \frac{V_{ac}}{V_{DC}} = \sqrt{\left(\frac{V_{rms}}{V_{DC}}\right)^2 - 1} = \sqrt{\left(\frac{\pi}{2\sqrt{2}}\right)^2 - 1} \approx 0.482
+\end{equation}
+
+Rectification efficiency ($\eta$) and Peak Inverse Voltage ($\text{PIV}$) are defined as[cite: 6]:
+\begin{equation}
+\eta = \frac{P_{DC}}{P_{AC}} \times 100\% = \frac{I_{DC}^2 R_L}{I_{rms}^2 (R_L + 2R_f)} \times 100\% \quad \left(\eta_{max} = \frac{8}{\pi^2} \approx 81.2\%\right)
+\end{equation}
+\begin{equation}
+\text{PIV} = V_m
+\end{equation}
+
+\section*{Apparatus}
+\begin{itemize}
+    \item Step-down Transformer ($230\text{ V} / 12\text{ V RMS}, 50\text{ Hz}$)[cite: 6]
+    \item Four Silicon Rectifier Diodes ($1\text{N}4007$)[cite: 6]
+    \item Fixed Load Resistors ($R_L = 1\text{ k}\Omega, 2.2\text{ k}\Omega$)[cite: 6]
+    \item Electrolytic Filter Capacitors ($C = 47\ \mu\text{F}, 100\ \mu\text{F}$)[cite: 6]
+    \item Digital Multimeter (DMM)[cite: 6]
+    \item Dual-Channel Digital Storage Oscilloscope (DSO) with $10\times$ probes[cite: 6]
+    \item Solderless Breadboard and multi-strand jumper wire kit[cite: 6]
+\end{itemize}
+
+\section*{Procedure}
+\begin{enumerate}
+    \item \textbf{Bridge Assembly:} Mounted four $1\text{N}4007$ diodes on the breadboard in a bridge loop configuration, ensuring cathode orientation alignment[cite: 6].
+    \item \textbf{Transformer Integration:} Connected the secondary terminals of the $12\text{ V}$ step-down transformer to the AC input nodes of the bridge network[cite: 6].
+    \item \textbf{Unfiltered Baseline Testing:} Connected $R_L = 1\text{ k}\Omega$ across the bridge output[cite: 6]. Captured AC input waveform on DSO Channel 1 and pulsating output DC waveform on Channel 2[cite: 6]. Recorded $V_{DC}$ and $V_{rms}$ using DMM[cite: 6].
+    \item \textbf{Filtered Analysis:} Connected filter capacitor $C = 47\ \mu\text{F}$ in parallel with $R_L$ (observing polarity)[cite: 6]. Measured the smoothed $V_{DC}$ and peak-to-peak ripple voltage $V_{r(p-p)}$ on DSO[cite: 6].
+    \item \textbf{Component Modification:} Repeated filtering steps with $C = 100\ \mu\text{F}$ and load $R_L = 2.2\text{ k}\Omega$[cite: 6].
+\end{enumerate}
+
+\begin{figure}[h!]
+    \centering
+    \framebox[0.6\textwidth]{\vbox to 3cm{\vfill\centering [ Full-Wave Bridge Rectifier Circuit Diagram ]\vfill}}
+    \caption{Complete schematic diagram of Full-Wave Bridge Rectifier with capacitive filtering}
+    \label{fig:bridge_rectifier}
+\end{figure}
+
+\section*{Data Collection and Calculations}
+\subsection*{Given Data}
+\noindent Transformer Rating: $12\text{ V RMS}, 50\text{ Hz}$[cite: 6] \\
+\noindent Diode Forward Drop: $V_D = 0.7\text{ V}$[cite: 6] \\
+\noindent Load Resistance Settings: $R_L = 1\text{ k}\Omega, 2.2\text{ k}\Omega$[cite: 6] \\
+\noindent Filter Capacitors: $C = 47\ \mu\text{F}, 100\ \mu\text{F}$[cite: 6]
+
+\subsection*{Observation Tables}
+\begin{table}[h!]
+    \centering
+    \caption{Unfiltered parameters and waveform metrics across variable loads}
+    \begin{tabular}{ccccccc}
+        \toprule
+        Load $R_L$ ($\Omega$) & Peak Input $V_m$ (V) & Peak Output $V_{mo}$ (V) & Measured $V_{DC}$ (V) & Measured $V_{rms}$ (V) & Ripple Factor $r$ & Efficiency $\eta$ \\
+        \midrule
+        $1\text{ k}\Omega$ & $16.97$ & $15.57$ & $9.80$ & $10.92$ & $0.485$ & $80.5\%$ \\
+        $2.2\text{ k}\Omega$ & $16.97$ & $15.57$ & $9.85$ & $10.95$ & $0.481$ & $80.8\%$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[h!]
+    \centering
+    \caption{Filtered performance metrics tracking smoothing capability}
+    \begin{tabular}{cccc}
+        \toprule
+        Load Resistance ($R_L$) & Filter Capacitance ($C$) & Measured $V_{DC}$ (V) & Ripple Voltage ($V_{r(p-p)}$) \\
+        \midrule
+        $1\text{ k}\Omega$ & $47\ \mu\text{F}$ & $13.20$ & $2.10\text{ V}$ \\
+        $1\text{ k}\Omega$ & $100\ \mu\text{F}$ & $14.15$ & $1.05\text{ V}$ \\
+        $2.2\text{ k}\Omega$ & $47\ \mu\text{F}$ & $14.30$ & $0.95\text{ V}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection*{Calculations}
+\subsubsection*{Theoretical Example Computations ($12\text{V RMS}, 1\text{ k}\Omega$ Load)}
+\begin{enumerate}
+    \item \textbf{Peak Secondary AC Input Voltage ($V_m$):}[cite: 6]
+    \begin{equation}
+    V_m = V_{rms} \times \sqrt{2} = 12\text{ V} \times 1.4142 = 16.97\text{ V}
+    \end{equation}
+
+    \item \textbf{Peak Output Voltage ($V_{mo}$):}[cite: 6]
+    \begin{equation}
+    V_{mo} = V_m - 2V_D = 16.97\text{ V} - 2(0.7\text{ V}) = 15.57\text{ V}
+    \end{equation}
+
+    \item \textbf{Average DC Voltage ($V_{DC}$) and Current ($I_{DC}$):}[cite: 6]
+    \begin{equation}
+    V_{DC} = \frac{2 V_{mo}}{\pi} = \frac{2 \times 15.57}{3.1416} = 9.91\text{ V}
+    \end{equation}
+    \begin{equation}
+    I_{DC} = \frac{V_{DC}}{R_L} = \frac{9.91\text{ V}}{1000\ \Omega} = 9.91\text{ mA}
+    \end{equation}
+
+    \item \textbf{RMS Output Voltage ($V_{rms}$):}[cite: 6]
+    \begin{equation}
+    V_{rms} = \frac{V_{mo}}{\sqrt{2}} = \frac{15.57\text{ V}}{1.4142} = 11.01\text{ V}
+    \end{equation}
+
+    \item \textbf{Power Conversion Efficiency ($\eta$):}[cite: 6]
+    \begin{equation}
+    P_{DC} = \frac{(9.91)^2}{1000} = 98.2\text{ mW}, \quad P_{AC} = \frac{(11.01)^2}{1000} = 121.2\text{ mW}
+    \end{equation}
+    \begin{equation}
+    \eta = \frac{98.2\text{ mW}}{121.2\text{ mW}} \times 100\% = 81.02\%
+    \end{equation}
+
+    \item \textbf{Percentage Error Calculation:}[cite: 6]
+    \begin{equation}
+    \%\text{ Error} = \left| \frac{V_{DC(\text{Theoretical})} - V_{DC(\text{Measured})}}{V_{DC(\text{Theoretical})}} \right| \times 100\% = \left| \frac{9.91 - 9.80}{9.91} \right| \times 100\% = 1.11\%
+    \end{equation}
+\end{enumerate}
+
+\section*{Result Analysis}
+The experimental results demonstrate full-wave rectification. The observed output ripple frequency was measured at $100\text{ Hz}$, exactly double the input mains frequency ($50\text{ Hz}$)[cite: 6]. The theoretical DC output voltage ($9.91\text{ V}$) aligned with measured results ($9.80\text{ V}$) with an error margin of $1.11\%$, caused by diode dynamic resistance and transformer voltage drop[cite: 6].
+
+The parallel capacitor filter improved output smoothing[cite: 6]. Increasing the capacitance from $47\ \mu\text{F}$ to $100\ \mu\text{F}$ reduced the peak-to-peak ripple voltage from $2.10\text{ V}$ to $1.05\text{ V}$ while elevating the average DC output voltage closer to $V_{mo}$ ($14.15\text{ V}$)[cite: 6].
+
+\section*{Discussion and Conclusion}
+In this experiment, a full-wave bridge rectifier circuit was constructed, tested, and analyzed[cite: 6]. Cycle-by-cycle conduction mechanics were confirmed using oscilloscope waveform displays[cite: 6]. The inclusion of a parallel filter capacitor reduced AC ripple and provided a smoothed DC output voltage suitable for practical electronic power supply designs[cite: 6].
+
+\section*{References}
+\begin{enumerate}
+    \item Boylestad, R. L., \& Nashelsky, L. (2013). \textit{Electronic Devices and Circuit Theory} (11th ed.). Pearson.[cite: 6]
+    \item Alexander, C. K., \& Sadiku, M. N. O. (2016). \textit{Fundamentals of Electric Circuits} (6th ed.). McGraw-Hill.[cite: 6]
+\end{enumerate}
+
+\end{document}

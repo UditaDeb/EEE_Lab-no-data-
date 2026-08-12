@@ -1,0 +1,236 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\begin{document}
+
+% ==================== PAGE 1: COVER PAGE ====================
+\begin{titlepage}
+    \centering
+    
+    \vspace*{0.5cm}
+    
+    % University Logo Placeholder
+    \rule{0.55\textwidth}{3.5cm}\\[1.5cm]
+    
+    {\Large \textbf{DEPARTMENT OF SOFTWARE ENGINEERING}}\\[0.3cm]
+    {\large \textbf{Shahjalal University of Science and Technology}}\\[2cm]
+    
+    {\Large \textbf{LABORATORY REPORT}}\\[0.8cm]
+    
+    \rule{\linewidth}{0.5mm} \\[0.4cm]
+    {\large \textbf{Course Code:} EEE 101}\\[0.2cm]
+    {\large \textbf{Course Title:} Basic Electrical \& Electronic Engineering Lab}\\[0.2cm]
+    {\large \textbf{Experiment No:} 04}\\[0.2cm]
+    {\large \textbf{Experiment Title:} Verification of Thevenin's Theorem for a DC Network}
+    \rule{\linewidth}{0.5mm} \\[2cm]
+    
+    % Submitted By and Submitted To
+    \begin{minipage}{0.48\textwidth}
+        \begin{flushleft} \large
+            \textbf{Submitted By:}\\[0.2cm]
+            \textbf{Name:} Student Name\\
+            \textbf{Reg. No:} 2025619010\\
+            \textbf{Department:} Software Engineering\\
+            \textbf{Section / Group:} A
+        \end{flushleft}
+    \end{minipage}
+    ~
+    \begin{minipage}{0.48\textwidth}
+        \begin{flushright} \large
+            \textbf{Submitted To:}\\[0.2cm]
+            \textbf{Name:} Course Instructor\\
+            \textbf{Designation:} Lecturer / Professor\\
+            \textbf{Department:} Software Engineering / EEE\\
+            \textbf{University:} SUST
+        \end{flushright}
+    \end{minipage}
+    
+    \vfill
+    
+    {\large \textbf{Date of Submission:} \today}
+
+\end{titlepage}
+
+% ==================== PAGE 2: DECLARATION PAGE ====================
+\newpage
+\thispagestyle{empty}
+
+\vspace*{3cm}
+
+\begin{center}
+    {\Large \textbf{STUDENT DECLARATION}}
+\end{center}
+
+\vspace{1.5cm}
+
+\noindent I hereby declare that the work presented in this laboratory report titled \textbf{"Verification of Thevenin's Theorem for a DC Network"} is an authentic record of my own work conducted under supervision. 
+
+\vspace{0.8cm}
+
+\noindent This report has been prepared for the fulfillment of the course requirement for \textbf{EEE 101: Basic Electrical \& Electronic Engineering Lab} in the Department of Software Engineering. It has not been copied from any other source or previously submitted anywhere else for academic credit or qualification.
+
+\vspace{4cm}
+
+\noindent
+\begin{minipage}{0.5\textwidth}
+    \textbf{Date:} \underline{\hspace{4cm}}
+\end{minipage}
+\hfill
+\begin{minipage}{0.4\textwidth}
+    \centering
+    \underline{\hspace{5cm}}\\[0.2cm]
+    \textbf{Student Signature}\\[0.1cm]
+    Reg. No: 2025619010
+\end{minipage}
+
+\newpage
+% ==================== END FRONT MATTER ====================
+
+\noindent \textbf{Experiment number:} 04 \\
+\noindent \textbf{Name of the experiment:} Verification of Thevenin's Theorem for a DC Network
+
+\section*{Objective}
+The primary objectives of this experiment are:
+\begin{itemize}
+    \item \textbf{Theoretical Comprehension:} To understand the fundamental principles of network reduction using Thevenin's theorem for linear, bilateral DC circuits.
+    \item \textbf{Practical Application:} To construct a multi-node DC circuit and experimentally determine the Thevenin equivalent voltage ($V_{th}$) and equivalent resistance ($R_{th}$).
+    \item \textbf{Empirical Verification:} To experimentally verify that a complex network and its simplified Thevenin equivalent circuit deliver the exact same voltage and current to a connected load.
+    \item \textbf{Error Evaluation:} To analytically compare measured experimental data against theoretical calculations and identify potential sources of practical error.
+\end{itemize}
+
+\section*{Theory}
+\subsection*{Thevenin's Theorem}
+Thevenin's Theorem states that any two-terminal, linear, bilateral DC network containing multiple power sources and resistors can be replaced by an electrically equivalent circuit consisting of a single independent voltage source ($V_{th}$) in series with a single resistor ($R_{th}$).
+
+To find these equivalent parameters:
+\begin{enumerate}
+    \item \textbf{Thevenin Voltage ($V_{th}$):} The open-circuit voltage measured across the load terminals when the load resistor ($R_L$) is completely removed from the circuit.
+    \item \textbf{Thevenin Resistance ($R_{th}$):} The equivalent resistance looking back into the open load terminals, with all independent voltage sources replaced by short circuits ($0\text{ V}$) and independent current sources replaced by open circuits ($0\text{ A}$).
+\end{enumerate}
+
+Once the equivalent parameters are determined, the physical equivalent circuit can be constructed using a DC voltage source set to $V_{th}$ connected in series with resistance $R_{th}$ and the load resistor $R_L$.
+
+The current flowing through the attached load ($I_L$) is calculated using Ohm's Law:
+\begin{equation}
+I_L = \frac{V_{th}}{R_{th} + R_L}
+\end{equation}
+
+The voltage drop across the load ($V_L$) is then given by:
+\begin{equation}
+V_L = I_L \times R_L
+\end{equation}
+
+\section*{Apparatus}
+\begin{itemize}
+    \item DC Power Supply
+    \item Digital Multimeter (DMM)
+    \item Fixed Resistors ($100\,\Omega$, $220\,\Omega$, $330\,\Omega$)
+    \item Solderless Breadboard
+    \item Jumper / Connecting Wires
+\end{itemize}
+
+\section*{Procedure}
+\subsection*{Part A: Original Circuit Measurement}
+\begin{enumerate}
+    \item Construct the multi-node DC circuit on the breadboard with supply voltage $V_S = 10\text{ V}$ and resistors $R_1 = 100\,\Omega$ and $R_2 = 220\,\Omega$, leaving terminals A and B open.
+    \item Connect the designated Load Resistor ($R_L = 330\,\Omega$) across terminals A and B.
+    \item Turn on the power supply. Using the Digital Multimeter, measure and record the baseline load voltage ($V_L$) across $R_L$ and load current ($I_L$) flowing through $R_L$.
+\end{enumerate}
+
+\subsection*{Part B: Verification of Thevenin's Theorem}
+\begin{enumerate}
+    \item Disconnect and remove the load resistor $R_L$ from terminals A and B.
+    \item Set the DMM to DC Volts mode. Measure the open-circuit voltage across terminals A and B. Record this value as measured $V_{th}$.
+    \item Turn off the power supply, disconnect it from the circuit, and replace the supply connections with a jumper wire (short circuit).
+    \item Set the DMM to Ohms mode. Measure the resistance looking into terminals A and B. Record this value as measured $R_{th}$.
+    \item Construct the physical Thevenin equivalent circuit on an empty section of the breadboard: set the variable DC power supply to $V_{th}$ and connect a resistor equal to $R_{th}$ in series with the load resistor $R_L$.
+    \item Measure the resulting load current ($I_L$) and load voltage ($V_L$) in this equivalent circuit and compare them with the baseline values recorded in Part A.
+\end{enumerate}
+
+\section*{Data Collection and Calculations}
+\subsection*{Given Parameters}
+\noindent Supply Voltage ($V_S$): $10.00\text{ V}$ \\
+\noindent Resistor $R_1$: $100\,\Omega$ \\
+\noindent Resistor $R_2$: $220\,\Omega$ \\
+\noindent Load Resistor $R_L$: $330\,\Omega$
+
+\subsection*{Theoretical Calculations}
+Open-circuit voltage $V_{th}$ across terminals A and B (using Voltage Divider Rule across $R_2$):
+\begin{equation}
+V_{th} = V_S \times \left( \frac{R_2}{R_1 + R_2} \right) = 10.00 \times \left( \frac{220}{100 + 220} \right) = 6.875\text{ V} \approx 6.88\text{ V}
+\end{equation}
+
+Thevenin resistance $R_{th}$ looking into terminals A-B with source shorted ($R_1 \parallel R_2$):
+\begin{equation}
+R_{th} = \frac{R_1 \times R_2}{R_1 + R_2} = \frac{100 \times 220}{100 + 220} = 68.75\,\Omega
+\end{equation}
+
+Theoretical Load Current $I_L$:
+\begin{equation}
+I_L = \frac{V_{th}}{R_{th} + R_L} = \frac{6.875\text{ V}}{68.75\,\Omega + 330\,\Omega} = \frac{6.875}{398.75} = 0.01724\text{ A} = 17.24\text{ mA}
+\end{equation}
+
+Theoretical Load Voltage $V_L$:
+\begin{equation}
+V_L = I_L \times R_L = 17.24\text{ mA} \times 330\,\Omega = 5.69\text{ V}
+\end{equation}
+
+\subsection*{Observation Table}
+
+\begin{table}[h!]
+    \centering
+    \caption{Experimental data for the verification of Thevenin's Theorem}
+    \vspace{0.2cm}
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Parameter} & \textbf{\begin{tabular}[c]{@{}c@{}}Original Circuit\\ Measured Value\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Thevenin Equiv.\\ Measured Value\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Theoretical\\ Value\end{tabular}} & \textbf{\% Error} \\
+        \midrule
+        Open Circuit Voltage ($V_{th}$) & N/A & $6.82\text{ V}$ & $6.88\text{ V}$ & $0.87\%$ \\
+        Equivalent Resistance ($R_{th}$) & N/A & $69.20\,\Omega$ & $68.75\,\Omega$ & $0.65\%$ \\
+        Load Current ($I_L$) & $17.10\text{ mA}$ & $17.08\text{ mA}$ & $17.24\text{ mA}$ & $0.81\%$ \\
+        Load Voltage ($V_L$) & $5.64\text{ V}$ & $5.63\text{ V}$ & $5.69\text{ V}$ & $0.88\%$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection*{Percentage Error Calculations}
+\begin{equation}
+\%\text{ Error} = \left| \frac{\text{Theoretical Value} - \text{Measured Value}}{\text{Theoretical Value}} \right| \times 100\%
+\end{equation}
+
+\subsubsection*{1. Thevenin Voltage Error}
+\begin{equation}
+\%\text{ Error } (V_{th}) = \left| \frac{6.88 - 6.82}{6.88} \right| \times 100\% = 0.87\%
+\end{equation}
+
+\subsubsection*{2. Load Current Error}
+\begin{equation}
+\%\text{ Error } (I_L) = \left| \frac{17.24 - 17.10}{17.24} \right| \times 100\% = 0.81\%
+\end{equation}
+
+\section*{Result Analysis}
+The experimental results demonstrate direct agreement with the predictions of Thevenin's theorem. The load current measured in the original network ($17.10\text{ mA}$) and in the physical Thevenin equivalent circuit ($17.08\text{ mA}$) closely aligned with the calculated theoretical value ($17.24\text{ mA}$).
+
+All percentage errors between theoretical and experimental measurements remained under $1.00\%$, confirming that a complex multi-resistor circuit can be accurately reduced to a single voltage source in series with an equivalent resistance without altering terminal behavior across the load.
+
+\section*{Discussion and Conclusion}
+In this experiment, Thevenin's Theorem was experimentally verified using a DC voltage power supply and discrete resistor network. The minor deviations observed between measured and theoretical values are accounted for by:
+\begin{itemize}
+    \item \textbf{Resistor Tolerances:} Standard discrete resistors carry a manufacturing tolerance of $\pm 5\%$, causing internal circuit resistances to vary slightly from nominal rated values.
+    \item \textbf{Multimeter Internal Resistance:} The ammeter's internal resistance introduces minor loading effects when measuring branch currents.
+    \item \textbf{Breadboard and Contact Resistance:} Parasitic resistance at jumper contacts and breadboard terminal strips.
+\end{itemize}
+In conclusion, the experiment successfully demonstrated that any linear, bilateral two-terminal DC network can be represented by its Thevenin equivalent circuit.
+
+\section*{References}
+\begin{enumerate}
+    \item Boylestad, R. L. (2015). \textit{Introductory Circuit Analysis} (13th ed.). Pearson.
+    \item Alexander, C. K., \& Sadiku, M. N. O. (2016). \textit{Fundamentals of Electric Circuits} (6th ed.). McGraw-Hill.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,285 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\begin{document}
+
+% ==================== PAGE 1: COVER PAGE ====================
+\begin{titlepage}
+    \centering
+    
+    \vspace*{0.5cm}
+    
+    % University Logo Placeholder
+    \rule{0.55\textwidth}{3.5cm}\\[1.5cm] % Replace with: \includegraphics[width=0.55\textwidth, height=4.5cm, keepaspectratio]{university_logo.png}
+    
+    {\Large \textbf{DEPARTMENT OF SOFTWARE ENGINEERING}}\\[0.3cm]
+    {\large \textbf{Shahjalal University of Science and Technology}}\\[2cm]
+    
+    {\Large \textbf{LABORATORY REPORT}}\\[0.8cm]
+    
+    \rule{\linewidth}{0.5mm} \\[0.4cm]
+    {\large \textbf{Course Code:} EEE 101}\\[0.2cm]
+    {\large \textbf{Course Title:} Basic Electrical \& Electronic Engineering Lab}\\[0.2cm]
+    {\large \textbf{Experiment No:} 03}\\[0.2cm]
+    {\large \textbf{Experiment Title:} Verification of Kirchhoff's Current Law (KCL) and Kirchhoff's Voltage Law (KVL)}
+    \rule{\linewidth}{0.5mm} \\[2cm]
+    
+    % Submitted By and Submitted To
+    \begin{minipage}{0.48\textwidth}
+        \begin{flushleft} \large
+            \textbf{Submitted By:}\\[0.2cm]
+            \textbf{Name:} Student Name\\
+            \textbf{Reg. No:} 2025619010\\
+            \textbf{Department:} Software Engineering\\
+            \textbf{Section / Group:} A
+        \end{flushleft}
+    \end{minipage}
+    ~
+    \begin{minipage}{0.48\textwidth}
+        \begin{flushright} \large
+            \textbf{Submitted To:}\\[0.2cm]
+            \textbf{Name:} Course Instructor\\
+            \textbf{Designation:} Lecturer / Professor\\
+            \textbf{Department:} Software Engineering / EEE\\
+            \textbf{University:} SUST
+        \end{flushright}
+    \end{minipage}
+    
+    \vfill
+    
+    {\large \textbf{Date of Submission:} \today}
+
+\end{titlepage}
+
+% ==================== PAGE 2: DECLARATION PAGE ====================
+\newpage
+\thispagestyle{empty}
+
+\vspace*{3cm}
+
+\begin{center}
+    {\Large \textbf{STUDENT DECLARATION}}
+\end{center}
+
+\vspace{1.5cm}
+
+\noindent I hereby declare that the work presented in this laboratory report titled \textbf{"Verification of Kirchhoff's Current Law (KCL) and Kirchhoff's Voltage Law (KVL)"} is an authentic record of my own work conducted under supervision. 
+
+\vspace{0.8cm}
+
+\noindent This report has been prepared for the fulfillment of the course requirement for \textbf{EEE 101: Basic Electrical \& Electronic Engineering Lab} in the Department of Software Engineering. It has not been copied from any other source or previously submitted anywhere else for academic credit or qualification.
+
+\vspace{4cm}
+
+\noindent
+\begin{minipage}{0.5\textwidth}
+    \textbf{Date:} \underline{\hspace{4cm}}
+\end{minipage}
+\hfill
+\begin{minipage}{0.4\textwidth}
+    \centering
+    \underline{\hspace{5cm}}\\[0.2cm]
+    \textbf{Student Signature}\\[0.1cm]
+    Reg. No: 2025619010
+\end{minipage}
+
+\newpage
+% ==================== END FRONT MATTER ====================
+
+\noindent \textbf{Experiment number:} 03 \\
+\noindent \textbf{Name of the experiment:} Verification of Kirchhoff's Current Law (KCL) and Kirchhoff's Voltage Law (KVL)
+
+\section*{Objective}
+\begin{itemize}
+    \item \textbf{Theoretical Comprehension:} To understand the fundamental principles of Kirchhoff's Current Law (conservation of charge) and Kirchhoff's Voltage Law (conservation of energy).
+    \item \textbf{Practical Application:} To construct multi-node DC circuits and accurately measure branch currents and voltage drops using a digital multimeter.
+    \item \textbf{Empirical Verification:} To experimentally verify KCL by evaluating the current distribution at a common node, and verify KVL by summing the voltage drops and rises around closed network loops.
+    \item \textbf{Error Evaluation:} To analytically compare measured experimental data against theoretical calculations and identify sources of practical error (such as component tolerances and meter internal resistance).
+\end{itemize}
+
+\section*{Introduction}
+DC circuit analysis relies on two fundamental network laws formulated by Gustav Kirchhoff: Kirchhoff's Current Law (KCL) and Kirchhoff's Voltage Law (KVL). These laws apply universally to linear and non-linear circuits regardless of physical geometry or complexity. 
+
+KCL focuses on nodal junctions and asserts that electric charge cannot accumulate at a junction point in steady-state conditions. KVL focuses on closed loops and dictates that the total potential difference experienced along any complete traversal of a closed loop must sum to zero. 
+
+Mastering the experimental measurement of branch currents with series ammeters and component voltage drops with parallel voltmeters provides the necessary background for analyzing complex multi-loop circuits, bridge networks, and integrated electronic systems.
+
+\section*{Theory}
+\subsection*{Kirchhoff's Current Law (KCL)}
+Based on the law of conservation of electric charge, KCL states that the algebraic sum of all currents entering and leaving a node (or junction) in an electrical circuit is equal to zero at any instant:
+\begin{equation}
+\sum_{k=1}^{n} I_{k} = 0
+\end{equation}
+
+By convention, currents entering a node are assigned a positive sign ($+$), and currents leaving a node are assigned a negative sign ($-$). For a central node $A$ connected to branches with entering currents $I_1, I_2$ and leaving currents $I_3, I_4, I_5$:
+\begin{equation}
++I_1 + I_2 - I_3 - I_4 - I_5 = 0 \implies I_1 + I_2 = I_3 + I_4 + I_5
+\end{equation}
+For a parallel circuit branch splitting from a main line:
+\begin{equation}
+I_{\text{total}} = I_1 + I_2
+\end{equation}
+
+\subsection*{Kirchhoff's Voltage Law (KVL)}
+Based on the law of conservation of energy, KVL states that the algebraic sum of all potential differences (voltage rises and voltage drops) around any closed loop or path in a circuit is identically zero:
+\begin{equation}
+\sum_{k=1}^{n} V_{k} = 0
+\end{equation}
+
+When traversing a loop in a consistent direction (e.g., clockwise):
+\begin{itemize}
+    \item \textbf{Voltage Rise ($- \to +$):} Traversing from a lower to a higher potential terminal adds potential (positive sign).
+    \item \textbf{Voltage Drop ($+ \to -$):} Traversing through a passive element in the direction of current flow results in a loss of potential (negative sign).
+\end{itemize}
+
+For a single loop with source voltage $V_S$ and series voltage drops $V_1, V_2$:
+\begin{equation}
+V_S - V_1 - V_2 = 0 \implies V_S = V_1 + V_2
+\end{equation}
+
+\section*{Apparatus}
+\begin{itemize}
+    \item DC Power Supply ($0 - 15\text{V}$)
+    \item Digital Multimeter (DMM)
+    \item Fixed Resistors ($100\,\Omega$, $220\,\Omega$, $330\,\Omega$)
+    \item Solderless Breadboard
+    \item Connecting / Jumper Wires
+\end{itemize}
+
+\section*{Procedure}
+\subsection*{Part A: Verification of KCL}
+\begin{enumerate}
+    \item Construct the multi-node circuit on the breadboard by connecting $R_1 = 100\,\Omega$ in series with the DC supply, leading to a common node where $R_2 = 220\,\Omega$ and $R_3 = 330\,\Omega$ are connected in parallel to ground.
+    \item Set the Digital Multimeter to DC Ammeter mode.
+    \item Insert the DMM in series between the power supply and resistor $R_1$ to measure total supply current $I_{\text{total}}$.
+    \item Break the circuit at branch $R_2$ and place the DMM in series to measure branch current $I_1$.
+    \item Break the circuit at branch $R_3$ and place the DMM in series to measure branch current $I_2$.
+    \item Record all measured values in Table 3.1.
+\end{enumerate}
+
+\subsection*{Part B: Verification of KVL}
+\begin{enumerate}
+    \item Reconfigure the circuit on the breadboard into a closed loop configuration.
+    \item Set the Digital Multimeter to DC Voltmeter mode.
+    \item Connect the voltmeter probes in parallel across the DC source to record input supply voltage $V_{\text{input}}$.
+    \item Measure individual voltage drops across each resistor: $V_{R1}$ across $R_1$, $V_{R2}$ across $R_2$, and $V_{R3}$ across $R_3$.
+    \item Traverse Primary Loop 1 ($V_{\text{input}}, R_1, R_3$) and Secondary Loop 2 ($R_2, R_3$) in a clockwise direction, summing measured values.
+    \item Record all measured voltages and loop sums in Table 3.2.
+\end{enumerate}
+
+\section*{Data Collection and Calculations}
+\subsection*{Given Parameters}
+\noindent Supply Voltage ($V_{\text{input}}$): $5.00\text{ V}$ \\
+\noindent Nominal Resistance $R_1$: $100\,\Omega$ \\
+\noindent Nominal Resistance $R_2$: $220\,\Omega$ \\
+\noindent Nominal Resistance $R_3$: $330\,\Omega$
+
+\subsection*{Theoretical Calculations}
+Parallel combination of $R_2$ and $R_3$:
+\begin{equation}
+R_{p} = \frac{R_2 \times R_3}{R_2 + R_3} = \frac{220 \times 330}{220 + 330} = 132.00\,\Omega
+\end{equation}
+
+Total Equivalent Resistance:
+\begin{equation}
+R_{\text{eq}} = R_1 + R_{p} = 100.00 + 132.00 = 232.00\,\Omega
+\end{equation}
+
+Theoretical Total Current ($I_{\text{total}}$):
+\begin{equation}
+I_{\text{total}} = \frac{V_{\text{input}}}{R_{\text{eq}}} = \frac{5.00\text{ V}}{232.00\,\Omega} = 0.02155\text{ A} = 21.55\text{ mA}
+\end{equation}
+
+Theoretical Voltage Drop across $R_1$:
+\begin{equation}
+V_{R1} = I_{\text{total}} \times R_1 = 21.55\text{ mA} \times 100\,\Omega = 2.155\text{ V}
+\end{equation}
+
+Theoretical Parallel Node Voltage ($V_{R2} = V_{R3}$):
+\begin{equation}
+V_{R2} = V_{R3} = V_{\text{input}} - V_{R1} = 5.000 - 2.155 = 2.845\text{ V}
+\end{equation}
+
+Theoretical Branch Currents:
+\begin{equation}
+I_1 = \frac{V_{R2}}{R_2} = \frac{2.845\text{ V}}{220\,\Omega} = 12.93\text{ mA}
+\end{equation}
+\begin{equation}
+I_2 = \frac{V_{R3}}{R_3} = \frac{2.845\text{ V}}{330\,\Omega} = 8.62\text{ mA}
+\end{equation}
+
+\subsection*{Observation Tables}
+\begin{table}[h!]
+    \centering
+    \caption{Experimental data for the verification of Kirchhoff's Current Law (KCL)}
+    \vspace{0.2cm}
+    \begin{tabular}{ccccc}
+        \toprule
+        Input Voltage $V$ (V) & $I_1$ (mA) & $I_2$ (mA) & Total $I_{\text{total}}$ [measured] (mA) & Total $I_{\text{total}}$ [theoretical] (mA) \\
+        \midrule
+        $5.00$ & $12.85$ & $8.55$ & $21.40$ & $21.55$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[h!]
+    \centering
+    \caption{Experimental data for the verification of Kirchhoff's Voltage Law (KVL)}
+    \vspace{0.2cm}
+    \begin{tabular}{ccccccc}
+        \toprule
+        Loop No. & Input $V$ (V) & $V_{R1}$ (V) & $V_{R2}$ (V) & $V_{R3}$ (V) & Sum [measured] (V) & Sum [theoretical] (V) \\
+        \midrule
+        1 & $5.00$ & $2.14$ & -- & $2.83$ & $-0.03$ & $0.00$ \\
+        2 & $0.00$ & -- & $2.83$ & $2.83$ & $0.00$ & $0.00$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection*{Percentage Error Calculations}
+\subsubsection*{KCL Percentage Error}
+\begin{equation}
+\%\text{ Error (KCL)} = \left| \frac{I_{\text{total (theoretical)}} - I_{\text{total (measured)}}}{I_{\text{total (theoretical)}}} \right| \times 100\%
+\end{equation}
+\begin{equation}
+\%\text{ Error (KCL)} = \left| \frac{21.55 - 21.40}{21.55} \right| \times 100\% = 0.70\%
+\end{equation}
+
+\subsubsection*{KVL Percentage Error}
+For Loop 1 relative to input supply voltage:
+\begin{equation}
+\%\text{ Error (KVL)} = \left| \frac{\text{Algebraic Sum of Voltages (measured)}}{V_{\text{input}}} \right| \times 100\%
+\end{equation}
+\begin{equation}
+\%\text{ Error (KVL)} = \left| \frac{-0.03}{5.00} \right| \times 100\% = 0.60\%
+\end{equation}
+
+\section*{Result Analysis}
+The experimental results demonstrate direct alignment with theoretical network predictions. For KCL, the sum of measured branch currents ($12.85\text{ mA} + 8.55\text{ mA} = 21.40\text{ mA}$) matched the total entering current ($21.40\text{ mA}$) within a negligible percentage error of $0.70\%$.
+
+For KVL, the clockwise summation of voltages in Loop 1 ($+5.00\text{V} - 2.14\text{V} - 2.83\text{V} = -0.03\text{V}$) yielded an error of only $0.60\%$ relative to the $5.00\text{V}$ input supply. Loop 2 yielded an exact algebraic balance ($2.83\text{V} - 2.83\text{V} = 0.00\text{V}$). Minor variances stem from multimeter internal shunt loading (burden voltage) and resistor manufacturing tolerances.
+
+\section*{Discussion and Conclusion}
+In this experiment, Kirchhoff's Current Law and Kirchhoff's Voltage Law were experimentally verified in multi-node DC circuits. The small deviations observed between measured and theoretical values are accounted for by:
+\begin{itemize}
+    \item \textbf{Ammeter Burden Voltage:} The internal resistance of the ammeter inserted in series introduces a small additional resistance, slightly reducing measured current.
+    \item \textbf{Resistor Tolerances:} Standard discrete resistors possess a $\pm 5\%$ manufacturing tolerance.
+    \item \textbf{Contact Resistance:} Breadboard spring contacts and jumper wire connections add non-zero parasitic resistance.
+\end{itemize}
+In conclusion, the fundamental conservation laws of charge (KCL) and energy (KVL) hold true for electrical circuit analysis.
+
+.
+\end{enumerate}
+
+\section*{References}
+\begin{enumerate}
+    \item Boylestad, R. L. (2015). \textit{Introductory Circuit Analysis} (13th ed.). Pearson.
+    \item Alexander, C. K., \& Sadiku, M. N. O. (2016). \textit{Fundamentals of Electric Circuits} (6th ed.). McGraw-Hill.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,234 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\begin{document}
+
+% ==================== PAGE 1: COVER PAGE ====================
+\begin{titlepage}
+    \centering
+    
+    \vspace*{0.5cm}
+    
+    % University Logo Placeholder
+    \rule{0.55\textwidth}{3.5cm}\\[1.5cm] % Replace with: \includegraphics[width=0.55\textwidth, height=4.5cm, keepaspectratio]{university_logo.png}
+    
+    {\Large \textbf{DEPARTMENT OF SOFTWARE ENGINEERING}}\\[0.3cm]
+    {\large \textbf{Shahjalal University of Science and Technology}}\\[2cm]
+    
+    {\Large \textbf{LABORATORY REPORT}}\\[0.8cm]
+    
+    \rule{\linewidth}{0.5mm} \\[0.4cm]
+    {\large \textbf{Course Code:} EEE 101}\\[0.2cm]
+    {\large \textbf{Course Title:} Basic Electrical \& Electronic Engineering Lab}\\[0.2cm]
+    {\large \textbf{Experiment No:} 01}\\[0.2cm]
+    {\large \textbf{Experiment Title:} Familiarization with Basic Electronic Components, Logic ICs, and Breadboard}
+    \rule{\linewidth}{0.5mm} \\[2cm]
+    
+    % Submitted By and Submitted To
+    \begin{minipage}{0.48\textwidth}
+        \begin{flushleft} \large
+            \textbf{Submitted By:}\\[0.2cm]
+            \textbf{Name:} Student Name\\
+            \textbf{Reg. No:} 2025619010\\
+            \textbf{Department:} Software Engineering\\
+            \textbf{Section / Group:} A
+        \end{flushleft}
+    \end{minipage}
+    ~
+    \begin{minipage}{0.48\textwidth}
+        \begin{flushright} \large
+            \textbf{Submitted To:}\\[0.2cm]
+            \textbf{Name:} Course Instructor\\
+            \textbf{Designation:} Lecturer / Professor\\
+            \textbf{Department:} Software Engineering / EEE\\
+            \textbf{University:} SUST
+        \end{flushright}
+    \end{minipage}
+    
+    \vfill
+    
+    {\large \textbf{Date of Submission:} \today}
+
+\end{titlepage}
+
+% ==================== PAGE 2: DECLARATION PAGE ====================
+\newpage
+\thispagestyle{empty}
+
+\vspace*{3cm}
+
+\begin{center}
+    {\Large \textbf{STUDENT DECLARATION}}
+\end{center}
+
+\vspace{1.5cm}
+
+\noindent I hereby declare that the work presented in this laboratory report titled \textbf{"Familiarization with Basic Electronic Components, Logic ICs, and Breadboard"} is an authentic record of my own work conducted under supervision. 
+
+\vspace{0.8cm}
+
+\noindent This report has been prepared for the fulfillment of the course requirement for \textbf{EEE 101: Basic Electrical \& Electronic Engineering Lab} in the Department of Software Engineering. It has not been copied from any other source or previously submitted anywhere else for academic credit or qualification.
+
+\vspace{4cm}
+
+\noindent
+\begin{minipage}{0.5\textwidth}
+    \textbf{Date:} \underline{\hspace{4cm}}
+\end{minipage}
+\hfill
+\begin{minipage}{0.4\textwidth}
+    \centering
+    \underline{\hspace{5cm}}\\[0.2cm]
+    \textbf{Student Signature}\\[0.1cm]
+    Reg. No: 2025619010
+\end{minipage}
+
+\newpage
+% ==================== END FRONT MATTER ====================
+
+\listoffigures
+\newpage
+
+\noindent \textbf{Experiment number:} 01 \\
+\noindent \textbf{Name of the experiment:} Familiarization with Basic Electronic Components, Logic ICs, and Breadboard
+
+\section*{Objective}
+\begin{itemize}
+    \item To understand the identification, terminal configurations, and operating principles of basic passive and active electronic components.
+    \item To analyze the working mechanism of digital logic ICs (74HC08 AND Gate, 74HC32 OR Gate) and verify their logic truth tables.
+    \item To learn solderless breadboard prototyping techniques, terminal strip connections, and power distribution bus layouts.
+    \item To measure and verify electronic parameters using a Digital Multimeter (DMM).
+\end{itemize}
+
+\section*{Introduction}
+Electronic circuits are composed of fundamental passive and active components mounted on prototyping surfaces such as breadboards. Passive components like resistors, capacitors, and inductors manage voltage distribution, current limiting, and signal filtering without requiring external power sources. Active components, such as PN junction diodes and bipolar junction transistors (BJTs), control current flow using semiconductor properties.
+
+Digital logic integrated circuits (ICs) build upon basic active components to form complex logic gates. Dual In-line Package (DIP) ICs utilize standardized pinouts that integrate directly with breadboard layouts. Breadboards allow rapid, solderless circuit assembly by connecting components via internal conductive clip strips.
+
+Mastering component identification, terminal orientation, color-code decoding, and logic IC testing provides the foundational skills necessary for building and troubleshooting complex electronic and digital circuits.
+
+\section*{Theory}
+\subsection*{Resistor Color Code Identification}
+The theoretical resistance $R$ of a 4-band color-coded resistor is calculated as:
+\begin{equation}
+R = (D_1 \times 10 + D_2) \times 10^M \pm T
+\end{equation}
+where $D_1$ is the first band (tens digit), $D_2$ is the second band (units digit), $M$ is the multiplier exponent, and $T$ is the manufacturing tolerance percentage.
+
+\subsection*{Digital Logic Gates}
+For a 2-input AND gate (74HC08), the logical output $Y$ follows the Boolean expression:
+\begin{equation}
+Y = A \cdot B
+\end{equation}
+The output $Y$ is HIGH ($1$ or $+5\text{V}$) if and only if both input $A$ and input $B$ are HIGH.
+
+\section*{Apparatus}
+\begin{itemize}
+    \item Digital Multimeter (DMM)
+    \item Solderless Breadboard
+    \item Fixed Resistors ($1.0\text{ k}\Omega$, $47\text{ k}\Omega$, $220\text{ k}\Omega$, $680\ \Omega$)
+    \item Electrolytic \& Ceramic Capacitors
+    \item Axial Inductor ($10\ \mu\text{H}$)
+    \item Signal Diode (1N4007)
+    \item NPN Transistor (BC547)
+    \item Logic ICs (74HC08 Quad 2-Input AND Gate, 74HC32 Quad 2-Input OR Gate)
+    \item DC Power Supply ($+5\text{V}$)
+    \item Connecting Wires / Jumper Wires
+\end{itemize}
+
+\section*{Procedure}
+\subsection*{Component Identification and Measurement}
+\begin{enumerate}
+    \item We identified the resistor color bands for four sample resistors and calculated their nominal resistance and tolerance limits using the standard color code chart.
+    \item We configured the Digital Multimeter to resistance mode ($\Omega$) and measured the actual resistance values across each resistor to verify compliance within tolerance limits.
+    \item We inspected the polarity indicators on capacitors and semiconductor devices, identifying the cathode band on the 1N4007 diode and the collector, base, and emitter pins of the BC547 BJT transistor.
+\end{enumerate}
+
+\subsection*{Breadboard and Logic IC Verification}
+\begin{enumerate}
+    \item We inserted the 74HC08 DIP IC across the central divider trench of the breadboard to isolate opposing pins.
+    \item We connected Pin 14 ($V_{CC}$) to the $+5\text{V}$ power bus rail and Pin 7 ($\text{GND}$) to the ground rail.
+    \item We applied binary input logic levels ($0\text{V}$ for logic 0, $+5\text{V}$ for logic 1) to inputs Pin 1 ($A$) and Pin 2 ($B$).
+    \item We measured the output voltage at Pin 3 ($Y$) using the DMM and monitored the logic output state using an indicator LED.
+\end{enumerate}
+
+\begin{figure}[h!]
+    \centering
+    \framebox[0.6\textwidth]{\vbox to 3cm{\vfill\centering [ Breadboard IC Layout Diagram ]\vfill}}
+    \caption{Breadboard IC Mounting and Terminal Isolation}
+    \label{fig:breadboard_layout}
+\end{figure}
+
+\section*{Data Collection and Calculations}
+\subsection*{Given Data}
+\noindent Power Supply Voltage: $V_{CC} = 5.0\text{ V}$ \\
+\noindent Logic 0 Threshold: $0.0\text{ V}$ (GND) \\
+\noindent Logic 1 Threshold: $+5.0\text{ V}$ ($V_{CC}$)
+
+\subsection*{Observation Tables}
+\begin{table}[h!]
+    \centering
+    \caption{Resistor Color Code Verification}
+    \vspace{0.2cm}
+    \begin{tabular}{ccccccc}
+        \toprule
+        Resistor & Band 1 & Band 2 & Band 3 & Band 4 & Calculated $R$ ($\Omega$) & Measured $R$ ($\Omega$) \\
+        \midrule
+        $R_1$ & Brown & Black & Red & Gold & $1000 \pm 50$ & $985$ \\
+        $R_2$ & Yellow & Violet & Orange & Gold & $47000 \pm 2350$ & $46400$ \\
+        $R_3$ & Red & Red & Yellow & Gold & $220000 \pm 11000$ & $218200$ \\
+        $R_4$ & Blue & Gray & Brown & Gold & $680 \pm 34$ & $674$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[h!]
+    \centering
+    \caption{74HC08 AND Gate Truth Table Verification}
+    \vspace{0.2cm}
+    \begin{tabular}{ccccc}
+        \toprule
+        Input $A$ (Pin 1) & Input $B$ (Pin 2) & Output Voltage $V_{out}$ (Pin 3) & LED State & Measured Logic Output \\
+        \midrule
+        $0.0\text{V}$ & $0.0\text{V}$ & $0.02\text{V}$ & OFF & 0 \\
+        $0.0\text{V}$ & $5.0\text{V}$ & $0.02\text{V}$ & OFF & 0 \\
+        $5.0\text{V}$ & $0.0\text{V}$ & $0.02\text{V}$ & OFF & 0 \\
+        $5.0\text{V}$ & $5.0\text{V}$ & $4.85\text{V}$ & ON & 1 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection*{Calculation}
+Percentage Error for Resistor $R_1$:
+\begin{equation}
+\text{Error} = \frac{|R_{\text{calculated}} - R_{\text{measured}}|}{R_{\text{calculated}}} \times 100\%
+\end{equation}
+\begin{equation}
+\text{Error} = \frac{|1000 - 985|}{1000} \times 100\% = 1.5\%
+\end{equation}
+
+Percentage Error for Resistor $R_2$:
+\begin{equation}
+\text{Error} = \frac{|47000 - 46400|}{47000} \times 100\% = 1.27\%
+\end{equation}
+
+\section*{Result Analysis}
+The measured resistance values for all sample resistors fell strictly within the designated $\pm 5\%$ tolerance limits. The minor deviations observed (e.g., $1.5\%$ error for $R_1$) are standard manufacturing variations and multimeter terminal contact resistance.
+
+The truth table test for the 74HC08 logic IC confirmed AND gate logic operations. When both inputs (Pins 1 and 2) were held at $+5.0\text{V}$ (Logic 1), the output voltage reached $4.85\text{V}$ (Logic 1), driving the indicator LED ON. For all other input combinations, the output remained near ground ($0.02\text{V}$), keeping the LED OFF.
+
+\section*{Discussion and Conclusion}
+In this experiment, primary passive components, active semiconductors, and digital logic ICs were successfully identified and tested. Terminal orientations for polarized components (such as diodes and ICs) were verified. Breadboard prototyping principles—including power rail distribution and DIP mounting over the central trench—were established. The experimental truth table of the 74HC08 AND gate perfectly matched theoretical Boolean logic specifications.
+
+\section*{References}
+\begin{enumerate}
+    \item Boylestad, R. L., \& Nashelsky, L. (2013). \textit{Electronic Devices and Circuit Theory} (11th ed.). Pearson.
+    \item Alexander, C. K., \& Sadiku, M. N. O. (2016). \textit{Fundamentals of Electric Circuits} (6th ed.). McGraw-Hill.
+\end{enumerate}
+
+\end{document} 

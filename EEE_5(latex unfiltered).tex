@@ -1,0 +1,273 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\begin{document}
+
+% ==================== PAGE 1: COVER PAGE ====================
+\begin{titlepage}
+    \centering
+    
+    \vspace*{0.5cm}
+    
+    % Bigger Space for University Logo
+    \includegraphics[width=0.55\textwidth, height=4.5cm, keepaspectratio]{university_logo.png}\\[1.5cm]
+    
+    {\Large \textbf{DEPARTMENT OF SOFTWARE ENGINEERING}}\\[0.3cm]
+    {\large \textbf{Shahjalal University of Science and Technology}}\\[2cm]
+    
+    {\Large \textbf{LABORATORY REPORT}}\\[0.8cm]
+    
+    \rule{\linewidth}{0.5mm} \\[0.4cm]
+    {\large \textbf{Course Code:} EEE 101}\\[0.2cm]
+    {\large \textbf{Course Title:} Basic Electrical \& Electronic Engineering Lab}\\[0.2cm]
+    {\large \textbf{Experiment No:} 05}\\[0.2cm]
+    {\large \textbf{Experiment Title:} Verification of Superposition Theorem and Maximum Power Transfer Theorem for DC Network}
+    \rule{\linewidth}{0.5mm} \\[2cm]
+    
+    % Submitted By and Submitted To
+    \begin{minipage}{0.48\textwidth}
+        \begin{flushleft} \large
+            \textbf{Submitted By:}\\[0.2cm]
+            \textbf{Name:} Student Name\\
+            \textbf{Reg. No:} 2025619010\\
+            \textbf{Department:} Software Engineering\\
+            \textbf{Section / Group:} A
+        \end{flushleft}
+    \end{minipage}
+    ~
+    \begin{minipage}{0.48\textwidth}
+        \begin{flushright} \large
+            \textbf{Submitted To:}\\[0.2cm]
+            \textbf{Name:} Course Instructor\\
+            \textbf{Designation:} Lecturer / Professor\\
+            \textbf{Department:} Software Engineering / EEE\\
+            \textbf{University:} SUST
+        \end{flushright}
+    \end{minipage}
+    
+    \vfill
+    
+    {\large \textbf{Date of Submission:} \today}
+
+\end{titlepage}
+
+% ==================== PAGE 2: DECLARATION PAGE ====================
+\newpage
+\thispagestyle{empty}
+
+\vspace*{3cm}
+
+\begin{center}
+    {\Large \textbf{STUDENT DECLARATION}}
+\end{center}
+
+\vspace{1.5cm}
+
+\noindent I hereby declare that the work presented in this laboratory report titled \textbf{"Verification of Superposition Theorem and Maximum Power Transfer Theorem for DC Network"} is an authentic record of my own work conducted under supervision. 
+
+\vspace{0.8cm}
+
+\noindent This report has been prepared for the fulfillment of the course requirement for \textbf{EEE 101: Basic Electrical \& Electronic Engineering Lab} in the Department of Software Engineering. It has not been copied from any other source or previously submitted anywhere else for academic credit or qualification.
+
+\vspace{4cm}
+
+\begin{noindent}
+    \begin{minipage}{0.5\textwidth}
+        \textbf{Date:} \underline{\hspace{4cm}}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \underline{\hspace{5cm}}\\[0.2cm]
+        \textbf{Student Signature}\\[0.1cm]
+        Reg. No: 2025619010
+    \end{minipage}
+\end{noindent}
+
+\newpage
+% ==================== END FRONT MATTER ====================
+
+\listoffigures
+\newpage
+
+\noindent \textbf{Experiment number:} 05 \\[0.2cm]
+\noindent \textbf{Name of the experiment:} Verification of Superposition Theorem and Maximum Power Transfer Theorem for DC Network
+
+\section*{Objective}
+\begin{itemize}
+    \item To analyze linear, bilateral DC networks and understand the concept of independent source activation.
+    \item To experimentally and theoretically verify that the net current response in a multi-source linear network equals the algebraic sum of individual responses produced by each independent source acting alone.
+    \item To determine the condition under which maximum power is delivered from a source network to a variable load, and evaluate transmission efficiency.
+    \item To compare measured values against analytical computations and determine percentage errors introduced by practical equipment constraints.
+\end{itemize}
+
+\section*{Introduction}
+DC network analysis relies on fundamental circuit theorems to simplify complex circuits with multiple sources and passive components. The Superposition Theorem provides a systematic method for evaluating linear networks containing multiple independent voltage or current sources by considering each source independently while deactivating the others.
+
+Complementing network analysis, the Maximum Power Transfer Theorem addresses power efficiency and energy delivery across variable load terminals. It identifies the load resistance value required to extract maximum power from a source network, a critical consideration in system design.
+
+Mastering these core principles allows engineers to evaluate multi-source networks and optimize power delivery in linear DC circuits.
+
+\section*{Theory}
+\subsection*{Superposition Theorem}
+In any linear, bilateral DC network containing multiple independent sources, the net voltage across or current through any branch equals the algebraic sum of individual responses produced by each independent source acting alone:
+\begin{itemize}
+    \item Independent voltage sources are replaced by a short circuit ($0\text{ V}$, assuming zero internal resistance).
+    \item Independent current sources are replaced by an open circuit ($0\text{ A}$, assuming infinite internal resistance).
+\end{itemize}
+
+Mathematically, if branch current $I$ is driven by two independent sources $S_1$ and $S_2$:
+\begin{equation}
+I = I' + I''
+\end{equation}
+where $I'$ is the current measured when $S_1$ is active ($S_2$ deactivated) and $I''$ is the current measured when $S_2$ is active ($S_1$ deactivated).
+
+\subsection*{Maximum Power Transfer Theorem}
+A linear, two-terminal DC network delivers maximum power to an external load resistor ($R_L$) if and only if the load resistance equals the internal / Thévenin equivalent resistance ($R_{th}$) of the network looking back from the load terminals:
+\begin{equation}
+R_L = R_{th}
+\end{equation}
+
+When this matching condition is satisfied:
+\begin{equation}
+I_L = \frac{V_{th}}{R_{th} + R_L} = \frac{V_{th}}{2 R_{th}}
+\end{equation}
+\begin{equation}
+P_{max} = I_L^2 \times R_L = \left(\frac{V_{th}}{2 R_{th}}\right)^2 \times R_{th} = \frac{V_{th}^2}{4 R_{th}}
+\end{equation}
+The system efficiency ($\eta$) is exactly $50\%$ under maximum power transfer conditions because an equal amount of power is dissipated within the internal network resistance ($R_{th}$).
+
+\section*{Apparatus}
+\begin{itemize}
+    \item Regulated DC Power Supply (Dual Channel: RPS1 \& RPS2, 0--30V DC)
+    \item Fixed Resistors ($100\ \Omega$, $220\ \Omega$, $330\ \Omega$, $150\ \Omega$)
+    \item Variable Load (Decade Resistance Box or Potentiometer as $R_L$)
+    \item Digital Multimeter (DMM)
+    \item Solderless Breadboard and Connecting / Jumper Wires
+\end{itemize}
+
+\section*{Procedure}
+\subsection*{Superposition Verification}
+\begin{enumerate}
+    \item Assembled the circuit on the breadboard with $R_1 = 100\ \Omega$, $R_2 = 220\ \Omega$, and $R_3 = 330\ \Omega$.
+    \item Energized both power supply channels ($\text{RPS1} = 10\text{ V}$, $\text{RPS2} = 10\text{ V}$) and recorded baseline ammeter reading $I_3$ through $R_3$.
+    \item Deactivated $\text{RPS2}$ by disconnecting its terminals and short-circuiting those nodes together while keeping $\text{RPS1}$ active at $10\text{ V}$. Recorded single-source current $I_3'$.
+    \item Deactivated $\text{RPS1}$ by shorting its terminals while turning $\text{RPS2}$ back on at $10\text{ V}$. Recorded single-source current $I_3''$.
+    \item Verified $I_3 = I_3' + I_3''$ and calculated percentage error.
+\end{enumerate}
+
+\subsection*{Maximum Power Transfer Evaluation}
+\begin{enumerate}
+    \item Constructed the T-network ($R_1 = 100\ \Omega$, $R_2 = 220\ \Omega$, $R_3 = 150\ \Omega$) on the breadboard with supply set to $V = 10\text{ V}$.
+    \item Connected a Decade Resistance Box across designated load terminals as $R_L$.
+    \item Swept through load resistance settings above and below calculated matching value ($R_L = 218.75\ \Omega$).
+    \item Recorded load current $I_L$ and terminal voltage $V_L$ systematically.
+    \item Computed load power $P_L = V_L \times I_L$ for each step to locate maximum power delivery.
+\end{enumerate}
+
+\begin{figure}[h!]
+    \centering
+    \framebox[0.6\textwidth]{\vbox to 3cm{\vfill\centering [ Superposition \& Maximum Power Transfer Circuit Layout ]\vfill}}
+    \caption{Experimental Circuit Setup for Superposition and Maximum Power Verification}
+    \label{fig:circuit_layout}
+\end{figure}
+
+\section*{Data Collection and Calculations}
+\subsection*{Given Data}
+\noindent Power Supply Settings: $\text{RPS1} = 10.0\text{ V}$, $\text{RPS2} = 10.0\text{ V}$ \\
+\noindent Resistor Values (Superposition): $R_1 = 100\ \Omega$, $R_2 = 220\ \Omega$, $R_3 = 330\ \Omega$ \\
+\noindent Resistor Values (Max Power): $R_1 = 100\ \Omega$, $R_2 = 220\ \Omega$, $R_3 = 150\ \Omega$
+
+\subsection*{Observation Tables}
+\begin{table}[h!]
+    \centering
+    \caption{Superposition Theorem Verification ($I_3$ through $R_3$)}
+    \begin{tabular}{cccccc}
+        \toprule
+        Configuration Profile & RPS1 (V) & RPS2 (V) & Calculated $I$ (mA) & Measured $I$ (mA) & \% Error \\
+        \midrule
+        Active Circuit ($I_3$) & $10\text{ V}$ & $10\text{ V}$ & $25.08\text{ mA}$ & $24.80\text{ mA}$ & $1.12\%$ \\
+        Isolated Source 1 ($I_3'$) & $10\text{ V}$ & $0\text{ V}$ & $17.24\text{ mA}$ & $17.05\text{ mA}$ & $1.10\%$ \\
+        Isolated Source 2 ($I_3''$) & $0\text{ V}$ & $10\text{ V}$ & $7.84\text{ mA}$ & $7.75\text{ mA}$ & $1.15\%$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[h!]
+    \centering
+    \caption{Maximum Power Transfer Experimental Measurement Log}
+    \begin{tabular}{cccccc}
+        \toprule
+        S.No. & $R_L$ ($\Omega$) & Calc. $I_L$ (mA) & Meas. $I_L$ (mA) & Calc. $P_L$ (mW) & Obs. $P_L$ (mW) \\
+        \midrule
+        1 & $50\ \Omega$ & $25.58$ & $25.30$ & $32.72$ & $32.00$ \\
+        2 & $100\ \Omega$ & $21.57$ & $21.35$ & $46.52$ & $45.58$ \\
+        3 & $150\ \Omega$ & $18.64$ & $18.42$ & $52.14$ & $50.92$ \\
+        4 & \textbf{$218.75\ \Omega$ (Peak)} & \textbf{$15.71$} & \textbf{$15.50$} & \textbf{$54.02$} & \textbf{$52.58$} \\
+        5 & $300\ \Omega$ & $13.25$ & $13.10$ & $52.69$ & $51.48$ \\
+        6 & $400\ \Omega$ & $11.11$ & $10.98$ & $49.38$ & $48.22$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection*{Calculations}
+\subsubsection*{Part A: Superposition Theoretical Computations}
+Using Nodal Analysis at top-center junction ($V_A$) with both sources active ($10\text{ V}$ each):
+\begin{equation}
+\frac{V_A - 10}{100} + \frac{V_A}{330} + \frac{V_A - 10}{220} = 0 \implies V_A = 8.276\text{ V}
+\end{equation}
+\begin{equation}
+I_3 = \frac{V_A}{330} = \frac{8.276\text{ V}}{330\ \Omega} = 25.08\text{ mA}
+\end{equation}
+
+For Isolated Source 1 ($\text{RPS1} = 10\text{ V}, \text{RPS2} = 0\text{ V}$):
+\begin{equation}
+R_{23} = \frac{220 \times 330}{220 + 330} = 132\ \Omega \implies R_{eq1} = 100 + 132 = 232\ \Omega
+\end{equation}
+\begin{equation}
+I_3' = \left(\frac{10\text{ V}}{232\ \Omega}\right) \times \frac{220}{550} = 17.24\text{ mA}
+\end{equation}
+
+For Isolated Source 2 ($\text{RPS1} = 0\text{ V}, \text{RPS2} = 10\text{ V}$):
+\begin{equation}
+R_{13} = \frac{100 \times 330}{100 + 330} = 76.74\ \Omega \implies R_{eq2} = 220 + 76.74 = 296.74\ \Omega
+\end{equation}
+\begin{equation}
+I_3'' = \left(\frac{10\text{ V}}{296.74\ \Omega}\right) \times \frac{100}{430} = 7.84\text{ mA}
+\end{equation}
+\begin{equation}
+I_3' + I_3'' = 17.24\text{ mA} + 7.84\text{ mA} = 25.08\text{ mA} \quad (\text{Verified})
+\end{equation}
+
+\subsubsection*{Part B: Maximum Power Theoretical Computations}
+Thévenin Equivalent Voltage ($V_{th}$) and Resistance ($R_{th}$):
+\begin{equation}
+V_{th} = 10\text{ V} \times \frac{220}{100 + 220} = 6.875\text{ V}
+\end{equation}
+\begin{equation}
+R_{th} = 150 + \left(\frac{100 \times 220}{100 + 220}\right) = 150 + 68.75 = 218.75\ \Omega
+\end{equation}
+\begin{equation}
+P_{max} = \frac{V_{th}^2}{4 R_{th}} = \frac{(6.875)^2}{4 \times 218.75} = 54.02\text{ mW}
+\end{equation}
+
+\section*{Result Analysis}
+The algebraic sum of individual measured current contributions ($I_3' + I_3'' = 17.05\text{ mA} + 7.75\text{ mA} = 24.80\text{ mA}$) closely matches the total circuit current ($24.80\text{ mA}$) with a minor error of around $1.1\%$. These discrepancies are primarily due to internal source resistances, breadboard contact resistance, and resistor tolerance variations.
+
+For maximum power transfer, maximum load power ($52.58\text{ mW}$ observed vs. $54.02\text{ mW}$ calculated) occurred near $R_L = R_{th} = 218.75\ \Omega$. Power output decreases when $R_L$ deviates significantly above or below this matching condition, confirming theoretical predictions.
+
+\section*{Discussion and Conclusion}
+In this experiment, both the Superposition Theorem and the Maximum Power Transfer Theorem were experimentally evaluated and verified. The linear response of the multi-source network was confirmed through current summation. Additionally, power transfer characteristics across varying load resistance settings verified that peak power transfer occurs when $R_L = R_{th}$.
+
+\section*{References}
+\begin{enumerate}
+    \item Alexander, C. K., \& Sadiku, M. N. O. (2016). \textit{Fundamentals of Electric Circuits} (6th ed.). McGraw-Hill.
+    \item Boylestad, R. L. (2015). \textit{Introductory Circuit Analysis} (13th ed.). Pearson.
+\end{enumerate}
+
+\end{document}
